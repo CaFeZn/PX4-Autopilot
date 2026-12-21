@@ -47,6 +47,7 @@
 
 #include <nuttx/board.h>
 #include <arch/board/board.h>
+#include <drivers/drv_board_led.h>
 
 /*
  * Ideally we'd be able to get these from arm_internal.h,
@@ -64,9 +65,9 @@ __END_DECLS
 
 #  define xlat(p) (p)
 static uint32_t g_ledmap[] = {
-	GPIO_nLED_BLUE,    // Indexed by BOARD_LED_BLUE
-	GPIO_nLED_RED,     // Indexed by BOARD_LED_RED
-	GPIO_nLED_GREEN,   // Indexed by BOARD_LED_GREEN
+	[LED_BLUE] = GPIO_nLED_BLUE,    // Indexed by BOARD_LED_BLUE
+	[LED_RED] = GPIO_nLED_RED,     // Indexed by BOARD_LED_RED
+	[LED_GREEN] = GPIO_nLED_GREEN,   // Indexed by BOARD_LED_GREEN
 };
 
 __EXPORT void led_init(void)
@@ -81,17 +82,17 @@ __EXPORT void led_init(void)
 
 static void phy_set_led(int led, bool state)
 {
-	/* Drive Low to switch on */
+	/* Drive High to switch on */
 	if (g_ledmap[led] != 0) {
-		stm32_gpiowrite(g_ledmap[led], !state);
+		stm32_gpiowrite(g_ledmap[led], state);
 	}
 }
 
 static bool phy_get_led(int led)
 {
-	/* If Low it is on */
+	/* If High it is on */
 	if (g_ledmap[led] != 0) {
-		return !stm32_gpioread(g_ledmap[led]);
+		return stm32_gpioread(g_ledmap[led]);
 	}
 
 	return false;
