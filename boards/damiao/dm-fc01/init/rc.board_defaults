@@ -33,8 +33,8 @@ param set-default HEATER1_TEMP_FF 0.04
 param set-default HEATER1_TEMP_I 0.000
 param set-default HEATER1_TEMP_P 0.200
 
-param set-default HEATER2_TEMP_FF 0.02
-param set-default HEATER2_TEMP_I 0.001
-param set-default HEATER2_TEMP_P 0.650
+param set-default HEATER2_TEMP_FF 0.04
+param set-default HEATER2_TEMP_I 0.000008
+param set-default HEATER2_TEMP_P 0.008
 
 heater start
