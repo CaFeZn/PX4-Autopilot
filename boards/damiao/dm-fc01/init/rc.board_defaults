@@ -24,7 +24,7 @@ param set-default CA_ROTOR_COUNT 4
 param set-default CBRK_SUPPLY_CHK 894281
 
 param set-default HEATER1_IMU_ID 6946826 # BMI088   ; IO PD14
-param set-default HEATER2_IMU_ID -1 # Disabled by default (ICM45686 thermal stress); set 3407906 to enable ; IO PD15
+param set-default HEATER2_IMU_ID 3407906 # ICM45686 ; IO PD15 (not started by default; run "heater start -i 2" to enable)
 
 param set-default HEATER1_TEMP 48.0
 param set-default HEATER2_TEMP 48.0
@@ -37,4 +37,7 @@ param set-default HEATER2_TEMP_FF 0.04
 param set-default HEATER2_TEMP_I 0.000008
 param set-default HEATER2_TEMP_P 0.008
 
-heater start
+# Note: "heater start" (without "-i") starts all heaters (1 and 2).
+# "heater start -i 1" starts only heater 1 (BMI088) by default to avoid ICM45686 cantilever thermal stress.
+# Run "heater start -i 2" manually if heater 2 (ICM45686) is needed.
+heater start -i 1
