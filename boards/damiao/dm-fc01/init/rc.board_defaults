@@ -1,0 +1,43 @@
+#!/bin/sh
+#
+# board specific defaults
+#------------------------------------------------------------------------------
+param set-default BAT1_A_PER_V 17
+param set-default BAT1_N_CELLS 4
+param set-default BAT1_V_CHARGED 4.2
+param set-default BAT1_V_DIV 10.1
+param set-default BAT1_V_EMPTY 3.2
+
+param set-default SYS_HAS_MAG 0
+param set-default PWM_MAIN_TIM0 -4 # DShot300 (-7=BDShot300, -6=BDShot600)
+param set-default RC_INPUT_PROTO -1
+
+param set-default IMU_GYRO_RATEMAX 2000
+param set-default SYS_AUTOSTART 4001
+param set-default MC_PITCHRATE_K 0.4
+param set-default MC_ROLLRATE_K 0.35
+param set-default MC_YAWRATE_K 1.2
+param set-default MC_YAWRATE_MAX 360
+param set-default MAV_TYPE 2
+param set-default CA_AIRFRAME 0
+param set-default CA_ROTOR_COUNT 4
+param set-default CBRK_SUPPLY_CHK 894281
+
+param set-default HEATER1_SENS_ID 6946826 # BMI088   ; IO PD14
+param set-default HEATER2_SENS_ID 3407906 # ICM45686 ; IO PD15 (not started by default; run "heater start -i 2" to enable)
+
+param set-default HEATER1_TEMP 48.0
+param set-default HEATER2_TEMP 48.0
+
+param set-default HEATER1_TEMP_FF 0.04
+param set-default HEATER1_TEMP_I 0.000
+param set-default HEATER1_TEMP_P 0.200
+
+param set-default HEATER2_TEMP_FF 0.04
+param set-default HEATER2_TEMP_I 0.000008
+param set-default HEATER2_TEMP_P 0.008
+
+# Note: "heater start" (without "-i") starts all heaters (1 and 2).
+# "heater start -i 1" starts only heater 1 (BMI088) by default to avoid ICM45686 cantilever thermal stress.
+# Run "heater start -i 2" manually if heater 2 (ICM45686) is needed.
+heater start -i 1
